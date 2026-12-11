@@ -1,48 +1,67 @@
-"use client";
-
-import { providerName } from "@/components/provider/ProviderCard";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { AsyncView } from "@/components/ui/State";
-import { listProviders } from "@/lib/data/queries";
 import { fmtMoney } from "@/lib/format";
-import { useAsync } from "@/lib/hooks";
 
-/** Live package offerings pulled from active providers (cheapest first). */
+/** Standard packages — same as the Rapid Reels app (package_selection_screen.dart). */
+const PACKAGES = [
+  {
+    packageId: "pkg_bronze",
+    name: "Bronze",
+    price: 100,
+    duration: 60,
+    popular: false,
+    features: ["1 hour on-site coverage", "Up to 2 reels", "Basic color correction"],
+  },
+  {
+    packageId: "pkg_silver",
+    name: "Silver",
+    price: 250,
+    duration: 180,
+    popular: false,
+    features: [
+      "3 hours on-site coverage",
+      "Up to 4 reels",
+      "Modern transitions & music sync",
+      "Live reel station",
+    ],
+  },
+  {
+    packageId: "pkg_gold",
+    name: "Gold",
+    price: 500,
+    duration: 360,
+    popular: true,
+    features: [
+      "6 hours on-site coverage",
+      "Up to 6 reels",
+      "Cinematic color grading",
+      "Highlight montage",
+      "Live reel station",
+    ],
+  },
+];
+
 export function PackagesGrid() {
-  const state = useAsync(async () => {
-    const providers = await listProviders();
-    return providers
-      .flatMap((p) =>
-        (p.packages ?? []).map((pk) => ({ provider: p, pkg: pk })),
-      )
-      .sort((a, b) => a.pkg.price - b.pkg.price)
-      .slice(0, 9);
-  }, []);
-
   return (
-    <AsyncView state={state} empty="No packages are published yet. Check back soon.">
-      {(rows) => (
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {rows.map(({ provider, pkg }) => (
-            <Card key={`${provider.id}-${pkg.packageId}`} className="flex flex-col">
-              <p className="text-sm text-[var(--rr-secondary)]">{pkg.duration} min coverage</p>
-              <h2 className="mt-2 text-xl font-semibold text-white">{pkg.name}</h2>
-              <p className="mt-1 text-xs text-[var(--rr-text-tertiary)]">by {providerName(provider)}</p>
-              <p className="mt-3 text-3xl font-bold text-white">{fmtMoney(pkg.price)}</p>
-              <ul className="mt-6 flex-1 space-y-2 text-sm text-[var(--rr-text-secondary)]">
-                <li>• {pkg.reelsCount} reels</li>
-                {(pkg.features ?? []).map((f) => (
-                  <li key={f}>• {f}</li>
-                ))}
-              </ul>
-              <Button href={`/provider-details?id=${provider.id}`} className="mt-8 w-full">
-                View provider
-              </Button>
-            </Card>
-          ))}
-        </div>
-      )}
-    </AsyncView>
+    <div className="mt-12 grid gap-6 md:grid-cols-3">
+      {PACKAGES.map((pkg) => (
+        <Card key={pkg.packageId} className="flex flex-col">
+          <p className="text-sm text-[var(--rr-secondary)]">
+            {pkg.duration / 60} {pkg.duration / 60 === 1 ? "hour" : "hours"} coverage
+            {pkg.popular ? " · Most popular" : ""}
+          </p>
+          <h2 className="mt-2 text-xl font-semibold text-white">{pkg.name}</h2>
+          <p className="mt-3 text-3xl font-bold text-white">{fmtMoney(pkg.price)}</p>
+          <ul className="mt-6 flex-1 space-y-2 text-sm text-[var(--rr-text-secondary)]">
+            {pkg.features.map((f) => (
+              <li key={f}>• {f}</li>
+            ))}
+          </ul>
+          <Button href="/event-type-selection" className="mt-8 w-full">
+            Book {pkg.name}
+          </Button>
+        </Card>
+      ))}
+    </div>
   );
 }

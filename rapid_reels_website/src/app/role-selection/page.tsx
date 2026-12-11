@@ -36,15 +36,6 @@ export default function RoleSelectionPage() {
             Continue as provider
           </Button>
         </Card>
-        <Card>
-          <h2 className="text-lg font-semibold text-white">Admin</h2>
-          <p className="mt-1 text-sm text-[var(--rr-text-secondary)]">
-            Moderate content and oversee the platform.
-          </p>
-          <Button href="/admin/login" className="mt-4 w-full" variant="secondary">
-            Continue as admin
-          </Button>
-        </Card>
       </div>
     </div>
   );

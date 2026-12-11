@@ -4,22 +4,36 @@ import { cn } from "@/lib/utils";
 
 const tiers = [
   {
-    name: "Basic",
+    name: "Bronze",
+    price: "£100",
     tagline: "The essentials, beautifully done.",
-    features: ["Verified provider", "Edited highlight reel", "Delivery to your account"],
+    features: ["1 hour on-site coverage", "Up to 2 reels", "Basic color correction"],
     popular: false,
   },
   {
-    name: "Standard",
+    name: "Silver",
+    price: "£250",
     tagline: "More coverage for bigger occasions.",
-    features: ["Everything in Basic", "Expanded coverage options", "Customizable add-ons"],
-    popular: true,
+    features: [
+      "3 hours on-site coverage",
+      "Up to 4 reels",
+      "Modern transitions & music sync",
+      "Live reel station",
+    ],
+    popular: false,
   },
   {
-    name: "Premium Live",
+    name: "Gold",
+    price: "£500",
     tagline: "Follow every moment as it unfolds.",
-    features: ["Everything in Standard", "Live event tracking", "Priority delivery"],
-    popular: false,
+    features: [
+      "6 hours on-site coverage",
+      "Up to 6 reels",
+      "Cinematic color grading",
+      "Highlight montage",
+      "Live reel station",
+    ],
+    popular: true,
   },
 ];
 
@@ -50,7 +64,7 @@ export function PackageTiers() {
           align="center"
           eyebrow="Packages"
           title="Choose your level of coverage"
-          description="Three tiers, set by verified providers. Exact inclusions and pricing are shown before you book."
+          description="Three tiers: Bronze, Silver and Gold. Exact inclusions and pricing are shown before you book."
         />
         <div className="mt-14 grid items-stretch gap-6 md:grid-cols-3">
           {tiers.map((t) => (
@@ -69,6 +83,7 @@ export function PackageTiers() {
                 </span>
               ) : null}
               <h3 className="text-2xl font-bold text-white">{t.name}</h3>
+              <p className="mt-2 text-3xl font-bold text-white">{t.price}</p>
               <p className="mt-2 text-sm text-[var(--rr-text-secondary)]">{t.tagline}</p>
               <ul className="my-8 flex-1 space-y-3">
                 {t.features.map((f) => (

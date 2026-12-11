@@ -7,7 +7,6 @@ export type AuthRole = "customer" | "provider" | "admin";
 const roles: { id: AuthRole; label: string; href: string }[] = [
   { id: "customer", label: "Customer", href: "/login" },
   { id: "provider", label: "Provider", href: "/provider/login" },
-  { id: "admin", label: "Admin", href: "/admin/login" },
 ];
 
 const panels: Record<AuthRole, { headline: string; accent: string; points: string[] }> = {
